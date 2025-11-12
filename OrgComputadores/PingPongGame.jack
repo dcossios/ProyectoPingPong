@@ -1,0 +1,47 @@
+class PingPongGame {
+    field Paddle p1, p2;
+    field Ball ball;
+    field boolean exit;
+
+    constructor PingPongGame new() {
+        let p1 = Paddle.new(10, 100);
+        let p2 = Paddle.new(500, 100);
+        let ball = Ball.new();
+        let exit = false;
+        return this;
+    }
+
+    method void run() {
+        var char k;
+        
+        while (~exit) {
+            let k = Keyboard.keyPressed();
+            
+            if (k = 119) { do p1.moveUp(); }
+            if (k = 115) { do p1.moveDown(); }
+            if (k = 131) { do p2.moveUp(); }
+            if (k = 133) { do p2.moveDown(); }
+            if (k = 113) { let exit = true; }
+            
+            do ball.move();
+            do ball.checkPaddle(p1);
+            do ball.checkPaddle(p2);
+            
+            if (ball.out()) {
+                do ball.reset();
+                do Sys.wait(400);
+            }
+            
+            do Sys.wait(20);
+        }
+        return;
+    }
+
+    method void dispose() {
+        do p1.dispose();
+        do p2.dispose();
+        do ball.dispose();
+        do Memory.deAlloc(this);
+        return;
+    }
+}

@@ -1,0 +1,91 @@
+class Ball {
+    field int x, y, dx, dy, s;
+
+    constructor Ball new() {
+        let x = 256;
+        let y = 128;
+        let dx = 2;
+        let dy = 2;
+        let s = 6;
+        do draw();
+        return this;
+    }
+
+    method void draw() {
+        do Screen.setColor(true);
+        do Screen.drawRectangle(x, y, x + s, y + s);
+        return;
+    }
+
+    method void erase() {
+        do Screen.setColor(false);
+        do Screen.drawRectangle(x, y, x + s, y + s);
+        return;
+    }
+
+    method void move() {
+        do erase();
+        
+        let x = x + dx;
+        let y = y + dy;
+        
+        if (y < 10) { 
+            let y = 10;
+            let dy = 2; 
+        }
+        if (y > 240) { 
+            let y = 240;
+            let dy = -2; 
+        }
+        
+        do draw();
+        return;
+    }
+
+    method void checkPaddle(Paddle p) {
+        var int px, py, pw, ph;
+        let px = p.getX();
+        let py = p.getY();
+        let pw = p.getW();
+        let ph = p.getH();
+        
+        if (((x + s) > px) & (x < (px + pw))) {
+            if (((y + s) > py) & (y < (py + ph))) {
+                let dx = -dx;
+                if (dx > 0) {
+                    let x = px + pw + 1;
+                } else {
+                    let x = px - s - 1;
+                }
+            }
+        }
+        return;
+    }
+
+    method boolean out() {
+        return (x < 0) | (x > 510);
+    }
+
+    method boolean outLeft() {
+        return x < 0;
+    }
+
+    method void reset() {
+        do erase();
+        let x = 256;
+        let y = 128;
+        if (dx > 0) { 
+            let dx = -2; 
+        } else { 
+            let dx = 2; 
+        }
+        let dy = 2;
+        do draw();
+        return;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+}

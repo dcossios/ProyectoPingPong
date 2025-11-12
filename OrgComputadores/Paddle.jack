@@ -1,0 +1,52 @@
+class Paddle {
+    field int x, y, w, h;
+
+    constructor Paddle new(int px, int py) {
+        let x = px;
+        let y = py;
+        let w = 8;
+        let h = 50;
+        do draw();
+        return this;
+    }
+
+    method void draw() {
+        do Screen.setColor(true);
+        do Screen.drawRectangle(x, y, x + w, y + h);
+        return;
+    }
+
+    method void erase() {
+        do Screen.setColor(false);
+        do Screen.drawRectangle(x, y, x + w, y + h);
+        return;
+    }
+
+    method void moveUp() {
+        if (y > 10) {
+            do erase();
+            let y = y - 4;
+            do draw();
+        }
+        return;
+    }
+
+    method void moveDown() {
+        if (y < 195) {
+            do erase();
+            let y = y + 4;
+            do draw();
+        }
+        return;
+    }
+
+    method int getX() { return x; }
+    method int getY() { return y; }
+    method int getW() { return w; }
+    method int getH() { return h; }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+}

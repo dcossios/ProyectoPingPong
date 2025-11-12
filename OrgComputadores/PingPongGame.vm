@@ -1,0 +1,131 @@
+function PingPongGame.new 0
+    push constant 4
+    call Memory.alloc 1
+    pop pointer 0
+    push constant 10
+    push constant 100
+    call Paddle.new 2
+    pop this 0
+    push constant 500
+    push constant 100
+    call Paddle.new 2
+    pop this 1
+    call Ball.new 0
+    pop this 2
+    push constant 0
+    pop this 3
+    push pointer 0
+    return
+function PingPongGame.run 1
+    push argument 0
+    pop pointer 0
+label PingPongGame_0
+    push this 3
+    not
+    not
+    if-goto PingPongGame_1
+    call Keyboard.keyPressed 0
+    pop local 0
+    push local 0
+    push constant 119
+    eq
+    not
+    if-goto PingPongGame_3
+    push this 0
+    call Paddle.moveUp 1
+    pop temp 0
+    goto PingPongGame_2
+label PingPongGame_3
+label PingPongGame_2
+    push local 0
+    push constant 115
+    eq
+    not
+    if-goto PingPongGame_5
+    push this 0
+    call Paddle.moveDown 1
+    pop temp 0
+    goto PingPongGame_4
+label PingPongGame_5
+label PingPongGame_4
+    push local 0
+    push constant 131
+    eq
+    not
+    if-goto PingPongGame_7
+    push this 1
+    call Paddle.moveUp 1
+    pop temp 0
+    goto PingPongGame_6
+label PingPongGame_7
+label PingPongGame_6
+    push local 0
+    push constant 133
+    eq
+    not
+    if-goto PingPongGame_9
+    push this 1
+    call Paddle.moveDown 1
+    pop temp 0
+    goto PingPongGame_8
+label PingPongGame_9
+label PingPongGame_8
+    push local 0
+    push constant 113
+    eq
+    not
+    if-goto PingPongGame_11
+    push constant 1
+    neg
+    pop this 3
+    goto PingPongGame_10
+label PingPongGame_11
+label PingPongGame_10
+    push this 2
+    call Ball.move 1
+    pop temp 0
+    push this 2
+    push this 0
+    call Ball.checkPaddle 2
+    pop temp 0
+    push this 2
+    push this 1
+    call Ball.checkPaddle 2
+    pop temp 0
+    push this 2
+    call Ball.out 1
+    not
+    if-goto PingPongGame_13
+    push this 2
+    call Ball.reset 1
+    pop temp 0
+    push constant 400
+    call Sys.wait 1
+    pop temp 0
+    goto PingPongGame_12
+label PingPongGame_13
+label PingPongGame_12
+    push constant 20
+    call Sys.wait 1
+    pop temp 0
+    goto PingPongGame_0
+label PingPongGame_1
+    push constant 0
+    return
+function PingPongGame.dispose 0
+    push argument 0
+    pop pointer 0
+    push this 0
+    call Paddle.dispose 1
+    pop temp 0
+    push this 1
+    call Paddle.dispose 1
+    pop temp 0
+    push this 2
+    call Ball.dispose 1
+    pop temp 0
+    push pointer 0
+    call Memory.deAlloc 1
+    pop temp 0
+    push constant 0
+    return
